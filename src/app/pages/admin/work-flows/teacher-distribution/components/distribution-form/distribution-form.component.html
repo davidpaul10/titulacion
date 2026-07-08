@@ -1,0 +1,72 @@
+<p-dialog
+  [visible]="errorModal()"
+  [modal]="true"
+  [closable]="false"
+  [draggable]="false"
+  [resizable]="false"
+  header="Falta completar información">
+
+  <h3>Existen errores en los siguientes campos</h3>
+
+  @for (error of errors(); track error) {
+    <p>
+      <i class="pi pi-times-circle text-red-500"></i>
+      {{ error }}
+    </p>
+  }
+
+  <div class="custom-form-field-row justify-end">
+    <p-button
+      label="Cerrar"
+      icon="pi pi-times"
+      severity="info"
+      (onClick)="errorModal.set(false)" />
+  </div>
+</p-dialog>
+
+<div class="custom-form-card">
+  <form class="custom-form-grid md:grid-cols-12">
+    <div class="custom-form-title md:col-span-12">
+      <h4>Asignar asignatura</h4>
+    </div>
+
+    <div class="custom-form-field md:col-span-6">
+      <label>Período</label>
+      <p-select [options]="schoolPeriods()" optionLabel="name" placeholder="Seleccione período"
+        [ngModel]="selectedSchoolPeriod()" (ngModelChange)="selectedSchoolPeriod.set($event)" name="schoolPeriod">
+      </p-select>
+    </div>
+
+    <div class="custom-form-field md:col-span-6">
+      <label>Jornada</label>
+      <p-select [options]="workdays()" optionLabel="name" placeholder="Seleccione jornada" [ngModel]="selectedWorkday()"
+        (ngModelChange)="selectedWorkday.set($event)" name="workday">
+      </p-select>
+    </div>
+
+    <div class="custom-form-field md:col-span-6">
+      <label>Paralelo</label>
+      <p-select [options]="parallels()" optionLabel="name" placeholder="Seleccione paralelo"
+        [ngModel]="selectedParallel()" (ngModelChange)="selectedParallel.set($event)" name="parallel">
+      </p-select>
+    </div>
+
+    <div class="custom-form-field md:col-span-6">
+      <label>Asignatura</label>
+      <p-select [options]="subjects()" optionLabel="name" placeholder="Seleccione asignatura"
+        [ngModel]="selectedSubject()" (ngModelChange)="selectedSubject.set($event)" name="subject">
+      </p-select>
+    </div>
+
+    <div class="custom-form-field md:col-span-6">
+      <label>Horas</label>
+      <p-inputnumber [ngModel]="hours()" (ngModelChange)="hours.set($event)" name="hours" [min]="0">
+      </p-inputnumber>
+    </div>
+
+    <div class="custom-form-field md:col-span-12">
+      <p-button label="Agregar asignatura" icon="pi pi-plus" (onClick)="addDistribution()">
+      </p-button>
+    </div>
+  </form>
+</div>

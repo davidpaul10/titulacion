@@ -1,0 +1,34 @@
+<div class="custom-form-grid md:grid-cols-12">
+  <div class="custom-form-field md:col-span-12">
+    <h1>Distribución Docente</h1>
+  </div>
+
+  <div class="custom-form-field md:col-span-12">
+    <app-teacher-list />
+  </div>
+
+  @if (store.selectedTeacher()) {
+    <div class="custom-form-field md:col-span-12">
+      <p-card>
+        <h3>Docente seleccionado: {{ store.selectedTeacher()?.name }}</h3>
+        <p>{{ store.selectedTeacher()?.email }}</p>
+      </p-card>
+    </div>
+
+    <div class="custom-form-field md:col-span-12">
+      <app-distribution-form />
+    </div>
+  }
+
+  <div class="custom-form-field md:col-span-12">
+    <app-distribution-list />
+  </div>
+
+  <div class="custom-form-field-row md:col-span-12 justify-end">
+    <p-button
+      label="Distribución"
+      icon="pi pi-list"
+      severity="info"
+      routerLink="/main/admin/teacher-distribution-saved" />
+  </div>
+</div>

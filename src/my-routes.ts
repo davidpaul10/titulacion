@@ -1,3 +1,5 @@
+import { TeacherDistribution } from "@modules/admin/work-flows/teacher-distribution/teacher-distribution";
+
 export const MY_ROUTES = {
     main: 'main',
     home: '',
@@ -222,6 +224,10 @@ export const MY_ROUTES = {
             profile: {
                 base: 'users/profile',
                 absolute: '/main/admin/users/profile'
+            },
+            TeacherDistribution:{
+                base: 'users/teacher-distribution',
+                absolute:'main/admin/users/teacher-distribution'
             }
         }
     },

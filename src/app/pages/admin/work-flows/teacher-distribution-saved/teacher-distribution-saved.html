@@ -1,0 +1,77 @@
+<div class="custom-form-grid md:grid-cols-12">
+  <div class="custom-form-field md:col-span-8">
+    <h2>Distribuciones guardadas</h2>
+  </div>
+
+  <div class="custom-form-field md:col-span-4">
+    <p-input-group>
+      <input
+        pInputText
+        type="text"
+        [value]="search()"
+        (input)="onSearchInput($event)"
+        placeholder="Buscar docente..." />
+
+      <p-button icon="pi pi-search" />
+    </p-input-group>
+  </div>
+
+  @if (filteredSavedDistributions().length === 0) {
+    <div class="custom-form-field md:col-span-12">
+      <p-card>
+        <h3>No existen distribuciones guardadas</h3>
+        <p>Cuando guardes una distribución aparecerá aquí.</p>
+      </p-card>
+    </div>
+  }
+
+  @for (group of filteredSavedDistributions(); track group.teacherId) {
+    <div class="custom-form-field md:col-span-4">
+      <p-card>
+        <div class="custom-form-field-row justify-center">
+          <p-avatar
+            image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png"
+            shape="circle"
+            size="xlarge" />
+        </div>
+
+        <h3>{{ group.teacherName }}</h3>
+        <small>Distribución guardada</small>
+
+        @for (item of group.items; track item.id) {
+          <p-card>
+            <h4>{{ item.subjectName }}</h4>
+            <p><strong>Período:</strong> {{ item.schoolPeriodName }}</p>
+            <p><strong>Jornada:</strong> {{ item.workdayName }}</p>
+            <p><strong>Paralelo:</strong> {{ item.parallelName }}</p>
+
+            @if (editingId() === item.id) {
+              <p-inputnumber
+                [ngModel]="item.hours"
+                (ngModelChange)="updateLocalHours(item, $event)"
+                [min]="0" />
+
+              <div class="custom-form-field-row justify-end mt-3">
+                <p-button
+                  label="Guardar"
+                  icon="pi pi-save"
+                  severity="success"
+                  (onClick)="stopEditing()" />
+              </div>
+            } @else {
+              <p><strong>Horas:</strong> {{ item.hours }}</p>
+
+              <div class="custom-form-field-row justify-end mt-3">
+                <p-button
+                  label="Editar"
+                  icon="pi pi-pencil"
+                  severity="info"
+                  (onClick)="startEditing(item.id)" />
+              </div>
+            }
+          </p-card>
+        }
+      </p-card>
+    </div>
+  }
+</div>

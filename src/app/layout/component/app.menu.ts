@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 import { AppMenuitem } from './app.menuitem';
+import { MY_ROUTES } from '@routes';
 
 @Component({
     selector: 'app-menu',
@@ -44,7 +45,8 @@ export class AppMenu {
                     { label: 'File', icon: 'pi pi-fw pi-file', routerLink: ['/uikit/file'] },
                     { label: 'Chart', icon: 'pi pi-fw pi-chart-bar', routerLink: ['/uikit/charts'] },
                     { label: 'Timeline', icon: 'pi pi-fw pi-calendar', routerLink: ['/uikit/timeline'] },
-                    { label: 'Misc', icon: 'pi pi-fw pi-circle', routerLink: ['/uikit/misc'] }
+                    { label: 'Misc', icon: 'pi pi-fw pi-circle', routerLink: ['/uikit/misc'] },
+                    { label: 'teacher-distribution', icon: 'pi pi-fw pi-circle', routerLink: ['/main/admin/teacher-distribution'] }
                 ]
             },
             {
@@ -76,7 +78,13 @@ export class AppMenu {
                                 label: 'Access Denied',
                                 icon: 'pi pi-fw pi-lock',
                                 routerLink: ['/auth/access']
+                            },
+                                                        {
+                                label: 'Teacher distribution',
+                                icon: 'pi pi-fw pi-lock',
+                                routerLink: [MY_ROUTES.adminPages.user.TeacherDistribution]
                             }
+
                         ]
                     },
                     {
